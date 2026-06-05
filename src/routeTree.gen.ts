@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiSalesIndexRouteImport } from './routes/api/sales/index'
+import { Route as ApiProductsIndexRouteImport } from './routes/api/products/index'
+import { Route as ApiCategoriesIndexRouteImport } from './routes/api/categories/index'
+import { Route as ApiCartIndexRouteImport } from './routes/api/cart/index'
+import { Route as ApiSalesIdRouteImport } from './routes/api/sales/$id'
+import { Route as ApiProductsFeaturedRouteImport } from './routes/api/products/featured'
+import { Route as ApiProductsIdRouteImport } from './routes/api/products/$id'
+import { Route as ApiCartUpdateRouteImport } from './routes/api/cart/update'
+import { Route as ApiCartAddRouteImport } from './routes/api/cart/add'
+import { Route as ApiAuthRegisterRouteImport } from './routes/api/auth/register'
+import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
+import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as ApiCartRemoveIdRouteImport } from './routes/api/cart/remove/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSalesIndexRoute = ApiSalesIndexRouteImport.update({
+  id: '/api/sales/',
+  path: '/api/sales/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProductsIndexRoute = ApiProductsIndexRouteImport.update({
+  id: '/api/products/',
+  path: '/api/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCategoriesIndexRoute = ApiCategoriesIndexRouteImport.update({
+  id: '/api/categories/',
+  path: '/api/categories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartIndexRoute = ApiCartIndexRouteImport.update({
+  id: '/api/cart/',
+  path: '/api/cart/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSalesIdRoute = ApiSalesIdRouteImport.update({
+  id: '/api/sales/$id',
+  path: '/api/sales/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProductsFeaturedRoute = ApiProductsFeaturedRouteImport.update({
+  id: '/api/products/featured',
+  path: '/api/products/featured',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProductsIdRoute = ApiProductsIdRouteImport.update({
+  id: '/api/products/$id',
+  path: '/api/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartUpdateRoute = ApiCartUpdateRouteImport.update({
+  id: '/api/cart/update',
+  path: '/api/cart/update',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartAddRoute = ApiCartAddRouteImport.update({
+  id: '/api/cart/add',
+  path: '/api/cart/add',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRegisterRoute = ApiAuthRegisterRouteImport.update({
+  id: '/api/auth/register',
+  path: '/api/auth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthMeRoute = ApiAuthMeRouteImport.update({
+  id: '/api/auth/me',
+  path: '/api/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartRemoveIdRoute = ApiCartRemoveIdRouteImport.update({
+  id: '/api/cart/remove/$id',
+  path: '/api/cart/remove/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/register': typeof ApiAuthRegisterRoute
+  '/api/cart/add': typeof ApiCartAddRoute
+  '/api/cart/update': typeof ApiCartUpdateRoute
+  '/api/products/$id': typeof ApiProductsIdRoute
+  '/api/products/featured': typeof ApiProductsFeaturedRoute
+  '/api/sales/$id': typeof ApiSalesIdRoute
+  '/api/cart/': typeof ApiCartIndexRoute
+  '/api/categories/': typeof ApiCategoriesIndexRoute
+  '/api/products/': typeof ApiProductsIndexRoute
+  '/api/sales/': typeof ApiSalesIndexRoute
+  '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/register': typeof ApiAuthRegisterRoute
+  '/api/cart/add': typeof ApiCartAddRoute
+  '/api/cart/update': typeof ApiCartUpdateRoute
+  '/api/products/$id': typeof ApiProductsIdRoute
+  '/api/products/featured': typeof ApiProductsFeaturedRoute
+  '/api/sales/$id': typeof ApiSalesIdRoute
+  '/api/cart': typeof ApiCartIndexRoute
+  '/api/categories': typeof ApiCategoriesIndexRoute
+  '/api/products': typeof ApiProductsIndexRoute
+  '/api/sales': typeof ApiSalesIndexRoute
+  '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/auth/login': typeof ApiAuthLoginRoute
+  '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/auth/me': typeof ApiAuthMeRoute
+  '/api/auth/register': typeof ApiAuthRegisterRoute
+  '/api/cart/add': typeof ApiCartAddRoute
+  '/api/cart/update': typeof ApiCartUpdateRoute
+  '/api/products/$id': typeof ApiProductsIdRoute
+  '/api/products/featured': typeof ApiProductsFeaturedRoute
+  '/api/sales/$id': typeof ApiSalesIdRoute
+  '/api/cart/': typeof ApiCartIndexRoute
+  '/api/categories/': typeof ApiCategoriesIndexRoute
+  '/api/products/': typeof ApiProductsIndexRoute
+  '/api/sales/': typeof ApiSalesIndexRoute
+  '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/register'
+    | '/api/cart/add'
+    | '/api/cart/update'
+    | '/api/products/$id'
+    | '/api/products/featured'
+    | '/api/sales/$id'
+    | '/api/cart/'
+    | '/api/categories/'
+    | '/api/products/'
+    | '/api/sales/'
+    | '/api/cart/remove/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/register'
+    | '/api/cart/add'
+    | '/api/cart/update'
+    | '/api/products/$id'
+    | '/api/products/featured'
+    | '/api/sales/$id'
+    | '/api/cart'
+    | '/api/categories'
+    | '/api/products'
+    | '/api/sales'
+    | '/api/cart/remove/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/auth/login'
+    | '/api/auth/logout'
+    | '/api/auth/me'
+    | '/api/auth/register'
+    | '/api/cart/add'
+    | '/api/cart/update'
+    | '/api/products/$id'
+    | '/api/products/featured'
+    | '/api/sales/$id'
+    | '/api/cart/'
+    | '/api/categories/'
+    | '/api/products/'
+    | '/api/sales/'
+    | '/api/cart/remove/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiAuthLoginRoute: typeof ApiAuthLoginRoute
+  ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiAuthMeRoute: typeof ApiAuthMeRoute
+  ApiAuthRegisterRoute: typeof ApiAuthRegisterRoute
+  ApiCartAddRoute: typeof ApiCartAddRoute
+  ApiCartUpdateRoute: typeof ApiCartUpdateRoute
+  ApiProductsIdRoute: typeof ApiProductsIdRoute
+  ApiProductsFeaturedRoute: typeof ApiProductsFeaturedRoute
+  ApiSalesIdRoute: typeof ApiSalesIdRoute
+  ApiCartIndexRoute: typeof ApiCartIndexRoute
+  ApiCategoriesIndexRoute: typeof ApiCategoriesIndexRoute
+  ApiProductsIndexRoute: typeof ApiProductsIndexRoute
+  ApiSalesIndexRoute: typeof ApiSalesIndexRoute
+  ApiCartRemoveIdRoute: typeof ApiCartRemoveIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,12 +234,134 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/sales/': {
+      id: '/api/sales/'
+      path: '/api/sales'
+      fullPath: '/api/sales/'
+      preLoaderRoute: typeof ApiSalesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/products/': {
+      id: '/api/products/'
+      path: '/api/products'
+      fullPath: '/api/products/'
+      preLoaderRoute: typeof ApiProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/categories/': {
+      id: '/api/categories/'
+      path: '/api/categories'
+      fullPath: '/api/categories/'
+      preLoaderRoute: typeof ApiCategoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/': {
+      id: '/api/cart/'
+      path: '/api/cart'
+      fullPath: '/api/cart/'
+      preLoaderRoute: typeof ApiCartIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sales/$id': {
+      id: '/api/sales/$id'
+      path: '/api/sales/$id'
+      fullPath: '/api/sales/$id'
+      preLoaderRoute: typeof ApiSalesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/products/featured': {
+      id: '/api/products/featured'
+      path: '/api/products/featured'
+      fullPath: '/api/products/featured'
+      preLoaderRoute: typeof ApiProductsFeaturedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/products/$id': {
+      id: '/api/products/$id'
+      path: '/api/products/$id'
+      fullPath: '/api/products/$id'
+      preLoaderRoute: typeof ApiProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/update': {
+      id: '/api/cart/update'
+      path: '/api/cart/update'
+      fullPath: '/api/cart/update'
+      preLoaderRoute: typeof ApiCartUpdateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/add': {
+      id: '/api/cart/add'
+      path: '/api/cart/add'
+      fullPath: '/api/cart/add'
+      preLoaderRoute: typeof ApiCartAddRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/register': {
+      id: '/api/auth/register'
+      path: '/api/auth/register'
+      fullPath: '/api/auth/register'
+      preLoaderRoute: typeof ApiAuthRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/me': {
+      id: '/api/auth/me'
+      path: '/api/auth/me'
+      fullPath: '/api/auth/me'
+      preLoaderRoute: typeof ApiAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/remove/$id': {
+      id: '/api/cart/remove/$id'
+      path: '/api/cart/remove/$id'
+      fullPath: '/api/cart/remove/$id'
+      preLoaderRoute: typeof ApiCartRemoveIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiAuthLoginRoute: ApiAuthLoginRoute,
+  ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiAuthMeRoute: ApiAuthMeRoute,
+  ApiAuthRegisterRoute: ApiAuthRegisterRoute,
+  ApiCartAddRoute: ApiCartAddRoute,
+  ApiCartUpdateRoute: ApiCartUpdateRoute,
+  ApiProductsIdRoute: ApiProductsIdRoute,
+  ApiProductsFeaturedRoute: ApiProductsFeaturedRoute,
+  ApiSalesIdRoute: ApiSalesIdRoute,
+  ApiCartIndexRoute: ApiCartIndexRoute,
+  ApiCategoriesIndexRoute: ApiCategoriesIndexRoute,
+  ApiProductsIndexRoute: ApiProductsIndexRoute,
+  ApiSalesIndexRoute: ApiSalesIndexRoute,
+  ApiCartRemoveIdRoute: ApiCartRemoveIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
