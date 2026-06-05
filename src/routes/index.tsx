@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { productsApi } from "@/lib/api/products.api";
 import { categoriesApi } from "@/lib/api/categories.api";
 import { ProductCard } from "@/components/ProductCard";
+import { authApi } from "@/lib/api/auth.api";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -11,6 +12,15 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Descubrí los mejores regalos para bebés y niños de hasta 8 años." },
     ],
   }),
+  beforeLoad: async () => {
+    try {
+      const data = await authApi.me();
+      if (!data.user) throw redirect({ to: "/login" });
+    } catch (err) {
+      if (err && typeof err === "object" && "isRedirect" in err) throw err;
+      throw redirect({ to: "/login" });
+    }
+  },
   component: HomePage,
 });
 

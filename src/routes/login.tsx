@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { authApi } from "@/lib/api/auth.api";
@@ -9,6 +9,14 @@ const searchSchema = z.object({ redirect: z.string().optional() });
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Iniciar sesión — Magic Cat Gift" }] }),
   validateSearch: searchSchema,
+  beforeLoad: async () => {
+    try {
+      const data = await authApi.me();
+      if (data.user) throw redirect({ to: "/" });
+    } catch (err) {
+      if (err && typeof err === "object" && "isRedirect" in err) throw err;
+    }
+  },
   component: LoginPage,
 });
 
