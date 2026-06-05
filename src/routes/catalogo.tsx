@@ -35,11 +35,11 @@ function CatalogoPage() {
   });
 
   const setCategory = (id?: number) =>
-    navigate({ search: (s) => ({ ...s, category: id }) });
+    navigate({ search: (s: z.infer<typeof searchSchema>) => ({ ...s, category: id }) });
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate({ search: (s) => ({ ...s, q: q.trim() || undefined }) });
+    navigate({ search: (s: z.infer<typeof searchSchema>) => ({ ...s, q: q.trim() || undefined }) });
   };
 
   return (
