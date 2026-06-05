@@ -1,4 +1,4 @@
-import type { PoolClient } from "pg";
+import type { Client as PoolClient } from "pg";
 import { query } from "../db/pool.server";
 import type { Sale, SaleDetail } from "../domain/types";
 import { mapSale, mapSaleDetail } from "./mappers";
