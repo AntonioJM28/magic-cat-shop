@@ -9,7 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RegistroRouteImport } from './routes/registro'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductoIdRouteImport } from './routes/producto.$id'
+import { Route as AuthenticatedConfiguracionRouteImport } from './routes/_authenticated/configuracion'
+import { Route as AuthenticatedCarritoRouteImport } from './routes/_authenticated/carrito'
 import { Route as ApiSalesIndexRouteImport } from './routes/api/sales/index'
 import { Route as ApiProductsIndexRouteImport } from './routes/api/products/index'
 import { Route as ApiCategoriesIndexRouteImport } from './routes/api/categories/index'
@@ -23,12 +30,48 @@ import { Route as ApiAuthRegisterRouteImport } from './routes/api/auth/register'
 import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
 import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as AuthenticatedCompraExitosaSaleIdRouteImport } from './routes/_authenticated/compra-exitosa.$saleId'
 import { Route as ApiCartRemoveIdRouteImport } from './routes/api/cart/remove/$id'
 
+const RegistroRoute = RegistroRouteImport.update({
+  id: '/registro',
+  path: '/registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ProductoIdRoute = ProductoIdRouteImport.update({
+  id: '/producto/$id',
+  path: '/producto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedConfiguracionRoute =
+  AuthenticatedConfiguracionRouteImport.update({
+    id: '/configuracion',
+    path: '/configuracion',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCarritoRoute = AuthenticatedCarritoRouteImport.update({
+  id: '/carrito',
+  path: '/carrito',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const ApiSalesIndexRoute = ApiSalesIndexRouteImport.update({
   id: '/api/sales/',
@@ -95,6 +138,12 @@ const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
   path: '/api/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCompraExitosaSaleIdRoute =
+  AuthenticatedCompraExitosaSaleIdRouteImport.update({
+    id: '/compra-exitosa/$saleId',
+    path: '/compra-exitosa/$saleId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const ApiCartRemoveIdRoute = ApiCartRemoveIdRouteImport.update({
   id: '/api/cart/remove/$id',
   path: '/api/cart/remove/$id',
@@ -103,6 +152,13 @@ const ApiCartRemoveIdRoute = ApiCartRemoveIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/login': typeof LoginRoute
+  '/registro': typeof RegistroRoute
+  '/carrito': typeof AuthenticatedCarritoRoute
+  '/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/producto/$id': typeof ProductoIdRoute
+  '/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -120,6 +176,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/login': typeof LoginRoute
+  '/registro': typeof RegistroRoute
+  '/carrito': typeof AuthenticatedCarritoRoute
+  '/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/producto/$id': typeof ProductoIdRoute
+  '/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -138,6 +201,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/catalogo': typeof CatalogoRoute
+  '/login': typeof LoginRoute
+  '/registro': typeof RegistroRoute
+  '/_authenticated/carrito': typeof AuthenticatedCarritoRoute
+  '/_authenticated/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/producto/$id': typeof ProductoIdRoute
+  '/_authenticated/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -157,6 +228,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/catalogo'
+    | '/login'
+    | '/registro'
+    | '/carrito'
+    | '/configuracion'
+    | '/producto/$id'
+    | '/compra-exitosa/$saleId'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -174,6 +252,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/catalogo'
+    | '/login'
+    | '/registro'
+    | '/carrito'
+    | '/configuracion'
+    | '/producto/$id'
+    | '/compra-exitosa/$saleId'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -191,6 +276,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/catalogo'
+    | '/login'
+    | '/registro'
+    | '/_authenticated/carrito'
+    | '/_authenticated/configuracion'
+    | '/producto/$id'
+    | '/_authenticated/compra-exitosa/$saleId'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -209,6 +302,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  CatalogoRoute: typeof CatalogoRoute
+  LoginRoute: typeof LoginRoute
+  RegistroRoute: typeof RegistroRoute
+  ProductoIdRoute: typeof ProductoIdRoute
   ApiAuthLoginRoute: typeof ApiAuthLoginRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthMeRoute: typeof ApiAuthMeRoute
@@ -227,12 +325,61 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/registro': {
+      id: '/registro'
+      path: '/registro'
+      fullPath: '/registro'
+      preLoaderRoute: typeof RegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/producto/$id': {
+      id: '/producto/$id'
+      path: '/producto/$id'
+      fullPath: '/producto/$id'
+      preLoaderRoute: typeof ProductoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/configuracion': {
+      id: '/_authenticated/configuracion'
+      path: '/configuracion'
+      fullPath: '/configuracion'
+      preLoaderRoute: typeof AuthenticatedConfiguracionRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/carrito': {
+      id: '/_authenticated/carrito'
+      path: '/carrito'
+      fullPath: '/carrito'
+      preLoaderRoute: typeof AuthenticatedCarritoRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/api/sales/': {
       id: '/api/sales/'
@@ -325,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/compra-exitosa/$saleId': {
+      id: '/_authenticated/compra-exitosa/$saleId'
+      path: '/compra-exitosa/$saleId'
+      fullPath: '/compra-exitosa/$saleId'
+      preLoaderRoute: typeof AuthenticatedCompraExitosaSaleIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/api/cart/remove/$id': {
       id: '/api/cart/remove/$id'
       path: '/api/cart/remove/$id'
@@ -335,8 +489,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedCarritoRoute: typeof AuthenticatedCarritoRoute
+  AuthenticatedConfiguracionRoute: typeof AuthenticatedConfiguracionRoute
+  AuthenticatedCompraExitosaSaleIdRoute: typeof AuthenticatedCompraExitosaSaleIdRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCarritoRoute: AuthenticatedCarritoRoute,
+  AuthenticatedConfiguracionRoute: AuthenticatedConfiguracionRoute,
+  AuthenticatedCompraExitosaSaleIdRoute: AuthenticatedCompraExitosaSaleIdRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  CatalogoRoute: CatalogoRoute,
+  LoginRoute: LoginRoute,
+  RegistroRoute: RegistroRoute,
+  ProductoIdRoute: ProductoIdRoute,
   ApiAuthLoginRoute: ApiAuthLoginRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthMeRoute: ApiAuthMeRoute,
@@ -355,3 +530,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
