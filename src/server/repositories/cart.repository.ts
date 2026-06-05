@@ -12,7 +12,7 @@ const runner = (client?: PoolClient): Q =>
 
 export async function findByClient(clientId: number): Promise<Cart | null> {
   const res = await query(
-    `SELECT id_carrito, id_cliente, fecha_creacion FROM carritos
+    `SELECT id_carrito, id_cliente, fecha_creacion FROM carrito
      WHERE id_cliente = $1 ORDER BY fecha_creacion DESC NULLS LAST, id_carrito DESC LIMIT 1`,
     [clientId],
   );
@@ -21,7 +21,7 @@ export async function findByClient(clientId: number): Promise<Cart | null> {
 
 export async function createForClient(clientId: number): Promise<Cart> {
   const res = await query(
-    `INSERT INTO carritos (id_cliente, fecha_creacion) VALUES ($1, NOW())
+    `INSERT INTO carrito (id_cliente, fecha_creacion) VALUES ($1, NOW())
      RETURNING id_carrito, id_cliente, fecha_creacion`,
     [clientId],
   );
