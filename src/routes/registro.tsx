@@ -1,10 +1,18 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { authApi } from "@/lib/api/auth.api";
 
 export const Route = createFileRoute("/registro")({
   head: () => ({ meta: [{ title: "Crear cuenta — Magic Cat Gift" }] }),
+  beforeLoad: async () => {
+    try {
+      const data = await authApi.me();
+      if (data.user) throw redirect({ to: "/" });
+    } catch (err) {
+      if (err && typeof err === "object" && "isRedirect" in err) throw err;
+    }
+  },
   component: RegisterPage,
 });
 
