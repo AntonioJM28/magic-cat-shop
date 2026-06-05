@@ -18,20 +18,38 @@ const loginSchema = z.object({
 
 export async function register(req: Request): Promise<Response> {
   return handle(async () => {
+    console.log("[AUTH] POST /api/auth/register - iniciando");
     const body = registerSchema.parse(await req.json());
+    console.log("[AUTH] Body validado:", { nombre: body.nombre, email: body.email });
+    
     const client = await authService.register(body);
+    console.log("[AUTH] Cliente creado:", { id: client.id, email: client.email });
+    
     const session = await getSessionManager();
+    console.log("[AUTH] Sesión obtenida, actualizando con clientId:", client.id);
+    
     await session.update({ clientId: client.id });
+    console.log("[AUTH] Sesión actualizada exitosamente");
+    
     return json({ user: client }, 201);
   });
 }
 
 export async function login(req: Request): Promise<Response> {
   return handle(async () => {
+    console.log("[AUTH] POST /api/auth/login - iniciando");
     const body = loginSchema.parse(await req.json());
+    console.log("[AUTH] Intentando login con email:", body.email);
+    
     const client = await authService.login(body.email, body.password);
+    console.log("[AUTH] Cliente autenticado:", { id: client.id, email: client.email });
+    
     const session = await getSessionManager();
+    console.log("[AUTH] Sesión obtenida, actualizando con clientId:", client.id);
+    
     await session.update({ clientId: client.id });
+    console.log("[AUTH] Sesión actualizada exitosamente");
+    
     return json({ user: client });
   });
 }

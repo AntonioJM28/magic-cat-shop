@@ -10,6 +10,7 @@ export function json(data: unknown, status = 200, headers?: Record<string, strin
 
 export function errorResponse(err: unknown): Response {
   if (err instanceof ZodError) {
+    console.error("[zod error]", err.issues);
     return json(
       { error: "Datos inválidos", details: err.issues },
       400,
@@ -18,9 +19,22 @@ export function errorResponse(err: unknown): Response {
   if (err instanceof AppError) {
     const body: Record<string, unknown> = { error: err.message };
     if (err instanceof ValidationError && err.details) body.details = err.details;
+    console.error("[app error]", err.message);
     return json(body, err.status);
   }
+  
+  // Para errores no controlados, loguear stack completo
+  const isDev = typeof process !== "undefined" && process.env.NODE_ENV !== "production";
   console.error("[api error]", err);
+  if (err instanceof Error) {
+    console.error("[stack trace]", err.stack);
+  }
+  
+  // En desarrollo, devolver detalles del error; en producción, genérico
+  if (isDev && err instanceof Error) {
+    return json({ error: err.message, type: err.constructor.name }, 500);
+  }
+  
   return json({ error: "Error interno del servidor" }, 500);
 }
 
