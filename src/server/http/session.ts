@@ -26,3 +26,9 @@ export async function getCurrentClientId(): Promise<number | null> {
   const session = await getSessionManager();
   return session.data.clientId ?? null;
 }
+
+export async function getCurrentAdminId(): Promise<number | null> {
+  const session = await getSessionManager();
+  if (session.data.clientId != null) return null;
+  return session.data.encargadoId ?? null;
+}

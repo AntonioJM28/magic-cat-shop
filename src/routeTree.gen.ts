@@ -13,14 +13,17 @@ import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductoIdRouteImport } from './routes/producto.$id'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AuthenticatedConfiguracionRouteImport } from './routes/_authenticated/configuracion'
 import { Route as AuthenticatedCarritoRouteImport } from './routes/_authenticated/carrito'
 import { Route as ApiSalesIndexRouteImport } from './routes/api/sales/index'
 import { Route as ApiProductsIndexRouteImport } from './routes/api/products/index'
 import { Route as ApiCategoriesIndexRouteImport } from './routes/api/categories/index'
 import { Route as ApiCartIndexRouteImport } from './routes/api/cart/index'
+import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin/index'
 import { Route as ApiSalesIdRouteImport } from './routes/api/sales/$id'
 import { Route as ApiProductsFeaturedRouteImport } from './routes/api/products/featured'
 import { Route as ApiProductsIdRouteImport } from './routes/api/products/$id'
@@ -30,8 +33,14 @@ import { Route as ApiAuthRegisterRouteImport } from './routes/api/auth/register'
 import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
 import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as ApiAdminDashboardRouteImport } from './routes/api/admin/dashboard'
+import { Route as ApiAdminAnalyticsRouteImport } from './routes/api/admin/analytics'
 import { Route as AuthenticatedCompraExitosaSaleIdRouteImport } from './routes/_authenticated/compra-exitosa.$saleId'
+import { Route as AdminAdminAnaliticaRouteImport } from './routes/_admin/admin/analitica'
 import { Route as ApiCartRemoveIdRouteImport } from './routes/api/cart/remove/$id'
+import { Route as ApiAdminAuthMeRouteImport } from './routes/api/admin/auth/me'
+import { Route as ApiAdminAuthLogoutRouteImport } from './routes/api/admin/auth/logout'
+import { Route as ApiAdminAuthLoginRouteImport } from './routes/api/admin/auth/login'
 
 const RegistroRoute = RegistroRouteImport.update({
   id: '/registro',
@@ -52,6 +61,10 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -60,6 +73,11 @@ const IndexRoute = IndexRouteImport.update({
 const ProductoIdRoute = ProductoIdRouteImport.update({
   id: '/producto/$id',
   path: '/producto/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedConfiguracionRoute =
@@ -92,6 +110,11 @@ const ApiCartIndexRoute = ApiCartIndexRouteImport.update({
   id: '/api/cart/',
   path: '/api/cart/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ApiSalesIdRoute = ApiSalesIdRouteImport.update({
   id: '/api/sales/$id',
@@ -138,15 +161,45 @@ const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
   path: '/api/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminDashboardRoute = ApiAdminDashboardRouteImport.update({
+  id: '/api/admin/dashboard',
+  path: '/api/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAnalyticsRoute = ApiAdminAnalyticsRouteImport.update({
+  id: '/api/admin/analytics',
+  path: '/api/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCompraExitosaSaleIdRoute =
   AuthenticatedCompraExitosaSaleIdRouteImport.update({
     id: '/compra-exitosa/$saleId',
     path: '/compra-exitosa/$saleId',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AdminAdminAnaliticaRoute = AdminAdminAnaliticaRouteImport.update({
+  id: '/admin/analitica',
+  path: '/admin/analitica',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiCartRemoveIdRoute = ApiCartRemoveIdRouteImport.update({
   id: '/api/cart/remove/$id',
   path: '/api/cart/remove/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAuthMeRoute = ApiAdminAuthMeRouteImport.update({
+  id: '/api/admin/auth/me',
+  path: '/api/admin/auth/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAuthLogoutRoute = ApiAdminAuthLogoutRouteImport.update({
+  id: '/api/admin/auth/logout',
+  path: '/api/admin/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAuthLoginRoute = ApiAdminAuthLoginRouteImport.update({
+  id: '/api/admin/auth/login',
+  path: '/api/admin/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -157,8 +210,12 @@ export interface FileRoutesByFullPath {
   '/registro': typeof RegistroRoute
   '/carrito': typeof AuthenticatedCarritoRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/admin/login': typeof AdminLoginRoute
   '/producto/$id': typeof ProductoIdRoute
+  '/admin/analitica': typeof AdminAdminAnaliticaRoute
   '/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/dashboard': typeof ApiAdminDashboardRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -168,10 +225,14 @@ export interface FileRoutesByFullPath {
   '/api/products/$id': typeof ApiProductsIdRoute
   '/api/products/featured': typeof ApiProductsFeaturedRoute
   '/api/sales/$id': typeof ApiSalesIdRoute
+  '/admin/': typeof AdminAdminIndexRoute
   '/api/cart/': typeof ApiCartIndexRoute
   '/api/categories/': typeof ApiCategoriesIndexRoute
   '/api/products/': typeof ApiProductsIndexRoute
   '/api/sales/': typeof ApiSalesIndexRoute
+  '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
+  '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
+  '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
   '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRoutesByTo {
@@ -181,8 +242,12 @@ export interface FileRoutesByTo {
   '/registro': typeof RegistroRoute
   '/carrito': typeof AuthenticatedCarritoRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/admin/login': typeof AdminLoginRoute
   '/producto/$id': typeof ProductoIdRoute
+  '/admin/analitica': typeof AdminAdminAnaliticaRoute
   '/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/dashboard': typeof ApiAdminDashboardRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -192,23 +257,32 @@ export interface FileRoutesByTo {
   '/api/products/$id': typeof ApiProductsIdRoute
   '/api/products/featured': typeof ApiProductsFeaturedRoute
   '/api/sales/$id': typeof ApiSalesIdRoute
+  '/admin': typeof AdminAdminIndexRoute
   '/api/cart': typeof ApiCartIndexRoute
   '/api/categories': typeof ApiCategoriesIndexRoute
   '/api/products': typeof ApiProductsIndexRoute
   '/api/sales': typeof ApiSalesIndexRoute
+  '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
+  '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
+  '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
   '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/catalogo': typeof CatalogoRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
   '/_authenticated/carrito': typeof AuthenticatedCarritoRoute
   '/_authenticated/configuracion': typeof AuthenticatedConfiguracionRoute
+  '/admin/login': typeof AdminLoginRoute
   '/producto/$id': typeof ProductoIdRoute
+  '/_admin/admin/analitica': typeof AdminAdminAnaliticaRoute
   '/_authenticated/compra-exitosa/$saleId': typeof AuthenticatedCompraExitosaSaleIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/dashboard': typeof ApiAdminDashboardRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/me': typeof ApiAuthMeRoute
@@ -218,10 +292,14 @@ export interface FileRoutesById {
   '/api/products/$id': typeof ApiProductsIdRoute
   '/api/products/featured': typeof ApiProductsFeaturedRoute
   '/api/sales/$id': typeof ApiSalesIdRoute
+  '/_admin/admin/': typeof AdminAdminIndexRoute
   '/api/cart/': typeof ApiCartIndexRoute
   '/api/categories/': typeof ApiCategoriesIndexRoute
   '/api/products/': typeof ApiProductsIndexRoute
   '/api/sales/': typeof ApiSalesIndexRoute
+  '/api/admin/auth/login': typeof ApiAdminAuthLoginRoute
+  '/api/admin/auth/logout': typeof ApiAdminAuthLogoutRoute
+  '/api/admin/auth/me': typeof ApiAdminAuthMeRoute
   '/api/cart/remove/$id': typeof ApiCartRemoveIdRoute
 }
 export interface FileRouteTypes {
@@ -233,8 +311,12 @@ export interface FileRouteTypes {
     | '/registro'
     | '/carrito'
     | '/configuracion'
+    | '/admin/login'
     | '/producto/$id'
+    | '/admin/analitica'
     | '/compra-exitosa/$saleId'
+    | '/api/admin/analytics'
+    | '/api/admin/dashboard'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -244,10 +326,14 @@ export interface FileRouteTypes {
     | '/api/products/$id'
     | '/api/products/featured'
     | '/api/sales/$id'
+    | '/admin/'
     | '/api/cart/'
     | '/api/categories/'
     | '/api/products/'
     | '/api/sales/'
+    | '/api/admin/auth/login'
+    | '/api/admin/auth/logout'
+    | '/api/admin/auth/me'
     | '/api/cart/remove/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -257,8 +343,12 @@ export interface FileRouteTypes {
     | '/registro'
     | '/carrito'
     | '/configuracion'
+    | '/admin/login'
     | '/producto/$id'
+    | '/admin/analitica'
     | '/compra-exitosa/$saleId'
+    | '/api/admin/analytics'
+    | '/api/admin/dashboard'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -268,22 +358,31 @@ export interface FileRouteTypes {
     | '/api/products/$id'
     | '/api/products/featured'
     | '/api/sales/$id'
+    | '/admin'
     | '/api/cart'
     | '/api/categories'
     | '/api/products'
     | '/api/sales'
+    | '/api/admin/auth/login'
+    | '/api/admin/auth/logout'
+    | '/api/admin/auth/me'
     | '/api/cart/remove/$id'
   id:
     | '__root__'
     | '/'
+    | '/_admin'
     | '/_authenticated'
     | '/catalogo'
     | '/login'
     | '/registro'
     | '/_authenticated/carrito'
     | '/_authenticated/configuracion'
+    | '/admin/login'
     | '/producto/$id'
+    | '/_admin/admin/analitica'
     | '/_authenticated/compra-exitosa/$saleId'
+    | '/api/admin/analytics'
+    | '/api/admin/dashboard'
     | '/api/auth/login'
     | '/api/auth/logout'
     | '/api/auth/me'
@@ -293,20 +392,28 @@ export interface FileRouteTypes {
     | '/api/products/$id'
     | '/api/products/featured'
     | '/api/sales/$id'
+    | '/_admin/admin/'
     | '/api/cart/'
     | '/api/categories/'
     | '/api/products/'
     | '/api/sales/'
+    | '/api/admin/auth/login'
+    | '/api/admin/auth/logout'
+    | '/api/admin/auth/me'
     | '/api/cart/remove/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   CatalogoRoute: typeof CatalogoRoute
   LoginRoute: typeof LoginRoute
   RegistroRoute: typeof RegistroRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   ProductoIdRoute: typeof ProductoIdRoute
+  ApiAdminAnalyticsRoute: typeof ApiAdminAnalyticsRoute
+  ApiAdminDashboardRoute: typeof ApiAdminDashboardRoute
   ApiAuthLoginRoute: typeof ApiAuthLoginRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthMeRoute: typeof ApiAuthMeRoute
@@ -320,6 +427,9 @@ export interface RootRouteChildren {
   ApiCategoriesIndexRoute: typeof ApiCategoriesIndexRoute
   ApiProductsIndexRoute: typeof ApiProductsIndexRoute
   ApiSalesIndexRoute: typeof ApiSalesIndexRoute
+  ApiAdminAuthLoginRoute: typeof ApiAdminAuthLoginRoute
+  ApiAdminAuthLogoutRoute: typeof ApiAdminAuthLogoutRoute
+  ApiAdminAuthMeRoute: typeof ApiAdminAuthMeRoute
   ApiCartRemoveIdRoute: typeof ApiCartRemoveIdRoute
 }
 
@@ -353,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -365,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/producto/$id'
       fullPath: '/producto/$id'
       preLoaderRoute: typeof ProductoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/configuracion': {
@@ -408,6 +532,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/cart/'
       preLoaderRoute: typeof ApiCartIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_admin/admin/': {
+      id: '/_admin/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminAdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/sales/$id': {
       id: '/api/sales/$id'
@@ -472,12 +603,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/dashboard': {
+      id: '/api/admin/dashboard'
+      path: '/api/admin/dashboard'
+      fullPath: '/api/admin/dashboard'
+      preLoaderRoute: typeof ApiAdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/analytics': {
+      id: '/api/admin/analytics'
+      path: '/api/admin/analytics'
+      fullPath: '/api/admin/analytics'
+      preLoaderRoute: typeof ApiAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/compra-exitosa/$saleId': {
       id: '/_authenticated/compra-exitosa/$saleId'
       path: '/compra-exitosa/$saleId'
       fullPath: '/compra-exitosa/$saleId'
       preLoaderRoute: typeof AuthenticatedCompraExitosaSaleIdRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_admin/admin/analitica': {
+      id: '/_admin/admin/analitica'
+      path: '/admin/analitica'
+      fullPath: '/admin/analitica'
+      preLoaderRoute: typeof AdminAdminAnaliticaRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/cart/remove/$id': {
       id: '/api/cart/remove/$id'
@@ -486,8 +638,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCartRemoveIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/auth/me': {
+      id: '/api/admin/auth/me'
+      path: '/api/admin/auth/me'
+      fullPath: '/api/admin/auth/me'
+      preLoaderRoute: typeof ApiAdminAuthMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/auth/logout': {
+      id: '/api/admin/auth/logout'
+      path: '/api/admin/auth/logout'
+      fullPath: '/api/admin/auth/logout'
+      preLoaderRoute: typeof ApiAdminAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/auth/login': {
+      id: '/api/admin/auth/login'
+      path: '/api/admin/auth/login'
+      fullPath: '/api/admin/auth/login'
+      preLoaderRoute: typeof ApiAdminAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminAdminAnaliticaRoute: typeof AdminAdminAnaliticaRoute
+  AdminAdminIndexRoute: typeof AdminAdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminAnaliticaRoute: AdminAdminAnaliticaRoute,
+  AdminAdminIndexRoute: AdminAdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AuthenticatedRouteChildren {
   AuthenticatedCarritoRoute: typeof AuthenticatedCarritoRoute
@@ -507,11 +692,15 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   CatalogoRoute: CatalogoRoute,
   LoginRoute: LoginRoute,
   RegistroRoute: RegistroRoute,
+  AdminLoginRoute: AdminLoginRoute,
   ProductoIdRoute: ProductoIdRoute,
+  ApiAdminAnalyticsRoute: ApiAdminAnalyticsRoute,
+  ApiAdminDashboardRoute: ApiAdminDashboardRoute,
   ApiAuthLoginRoute: ApiAuthLoginRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthMeRoute: ApiAuthMeRoute,
@@ -525,6 +714,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCategoriesIndexRoute: ApiCategoriesIndexRoute,
   ApiProductsIndexRoute: ApiProductsIndexRoute,
   ApiSalesIndexRoute: ApiSalesIndexRoute,
+  ApiAdminAuthLoginRoute: ApiAdminAuthLoginRoute,
+  ApiAdminAuthLogoutRoute: ApiAdminAuthLogoutRoute,
+  ApiAdminAuthMeRoute: ApiAdminAuthMeRoute,
   ApiCartRemoveIdRoute: ApiCartRemoveIdRoute,
 }
 export const routeTree = rootRouteImport

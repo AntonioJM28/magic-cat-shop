@@ -31,6 +31,17 @@ export interface ClientWithPassword extends Client {
   passwordHash: string;
 }
 
+export interface AdminUser {
+  id: number;
+  nombre: string;
+  email: string;
+  rol: string;
+}
+
+export interface AdminUserWithPassword extends AdminUser {
+  passwordHash: string;
+}
+
 export interface Cart {
   id: number;
   clientId: number;
@@ -78,4 +89,5 @@ export interface SaleView {
 
 export interface SessionData {
   clientId?: number;
+  encargadoId?: number;
 }

@@ -16,6 +16,9 @@ is `src/routes/__root.tsx`.
 | `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
 | `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
 | `_layout.tsx` | layout route (renders children via `<Outlet />`) |
+| `_admin.tsx` + `_admin/admin/index.tsx` | `/admin` (encargados activos) |
+| `_admin/admin/analitica.tsx` | `/admin/analitica` |
+| `admin/login.tsx` | `/admin/login` |
 | `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
 
 `routeTree.gen.ts` is auto-generated. Don't edit it by hand.
